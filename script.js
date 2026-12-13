@@ -37,6 +37,25 @@ function renderCategories(){
     `<button class="category-btn ${category===activeCategory?"active":""}" type="button" data-category="${category}">${category}</button>`
   ).join("");
 }
+function revealMenuCards(){
+  const cards = menuGrid.querySelectorAll(".menu-card");
+  if(!("IntersectionObserver" in window)){
+    cards.forEach(card=>card.classList.add("is-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries, currentObserver)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12});
+  cards.forEach((card,index)=>{
+    card.style.transitionDelay = `${Math.min(index%3,2)*65}ms`;
+    observer.observe(card);
+  });
+}
 function renderProducts(){
   const visible = activeCategory==="Todos" ? PRODUCTS : PRODUCTS.filter(p=>p.category===activeCategory);
   menuGrid.innerHTML = visible.map(product => `
@@ -45,6 +64,7 @@ function renderProducts(){
         <div class="food-bottom"><span class="food-price">${money(product.price)}</span><button class="add-button" type="button" data-add="${product.id}" aria-label="Adicionar ${product.name}">+</button></div>
       </div></article>`
   ).join("");
+  revealMenuCards();
 }
 function renderCart(){
   const entries = [...cart.entries()];
