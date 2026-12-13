@@ -1,5 +1,10 @@
 // CARDÁPIO DEMONSTRATIVO: personalize o nome, categorias, pratos, preços e fotos.
-const RESTAURANT = { name: "Casa Dourada" };
+const RESTAURANT = {
+  name: "Casa Dourada",
+  // Troque pelos canais oficiais do restaurante antes de apresentar ao cliente.
+  whatsapp: "https://wa.me/",
+  instagram: "https://www.instagram.com/"
+};
 
 const MENU_SECTIONS = [
   {
@@ -70,6 +75,8 @@ document.querySelector("#footer-name").textContent = RESTAURANT.name.toLocaleUpp
 document.querySelector("#footer-name-copy").textContent = RESTAURANT.name;
 document.querySelector("#year").textContent = new Date().getFullYear();
 document.title = RESTAURANT.name + " | Nosso Cardápio";
+document.querySelector("#whatsapp-link").href = RESTAURANT.whatsapp;
+document.querySelector("#instagram-link").href = RESTAURANT.instagram;
 
 const menuRoot = document.querySelector("#menu-sections");
 menuRoot.innerHTML = MENU_SECTIONS.map(section => `
