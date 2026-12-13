@@ -144,3 +144,20 @@ img{max-width:100%}
   .cover h1{font-size:38px}
   .section-image{height:135px}
 }
+
+
+/* Botões de contato e redes sociais */
+.social-actions{display:flex;justify-content:center;align-items:center;gap:12px;margin:23px auto 25px;flex-wrap:wrap}
+.social-button{display:flex;align-items:center;gap:11px;min-width:185px;padding:12px 18px;border:1px solid #ffffff24;border-radius:12px;text-align:left;transition:transform .2s,border-color .2s,background .2s}
+.social-button:hover{transform:translateY(-3px);border-color:var(--gold);background:#ffffff0b}
+.social-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:23px;font-weight:700;background:#ffffff12;color:#fff}
+.social-button strong,.social-button small{display:block}
+.social-button strong{font-size:12px;letter-spacing:.3px;color:#fff8e9}
+.social-button small{font-size:9px;color:#bcb5a5;margin-top:3px}
+.whatsapp-button .social-icon{background:#1e9e59;color:white}
+.instagram-button .social-icon{background:linear-gradient(135deg,#7544b8,#d34c78,#ed9c42);color:white}
+@media(max-width:480px){
+ .social-actions{display:grid;grid-template-columns:1fr;gap:10px;width:min(100%,320px);padding:0 12px}
+ .social-button{width:100%;min-width:0;padding:12px 15px}
+}
+@media(prefers-reduced-motion:reduce){.social-button{transition:none}}
