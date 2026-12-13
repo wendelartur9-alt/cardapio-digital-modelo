@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111111">
-  <meta name="description" content="Cardápio digital demonstrativo. Consulte opções, monte seu pedido e envie pelo WhatsApp.">
-  <title>Casa Dourada | Cardápio Digital</title>
+  <meta name="theme-color" content="#171715">
+  <meta name="description" content="Conheça nosso cardápio, escolha seus pratos favoritos e faça seu pedido pelo WhatsApp.">
+  <title>Casa Dourada | Cardápio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="announcement">CARDÁPIO DIGITAL <span>•</span> PEÇA COM PRATICIDADE</div>
+  <div class="topline">CULINÁRIA FEITA COM CUIDADO <span>•</span> CARDÁPIO DA CASA</div>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="Casa Dourada, início"><span class="brand-mark">CD</span><span><strong id="restaurant-name">CASA DOURADA</strong><small>GASTRONOMIA & AFETO</small></span></a>
-    <nav class="desktop-nav" aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#sobre">Sobre</a></nav>
-    <button class="cart-trigger" id="open-cart" type="button" aria-label="Abrir sacola"><span class="bag-icon">♧</span><span class="cart-label">Minha sacola</span><b id="cart-count">0</b></button>
+    <a class="brand" href="#inicio" aria-label="Casa Dourada, início"><span class="brand-mark">CD</span><span><strong id="restaurant-name">CASA DOURADA</strong><small>RESTAURANTE</small></span></a>
+    <nav class="desktop-nav" aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#sobre">A casa</a></nav>
+    <button class="cart-trigger" id="open-cart" type="button" aria-label="Abrir sacola"><span class="bag-icon">▢</span><span class="cart-label">Sua sacola</span><b id="cart-count">0</b></button>
   </header>
   <main>
-    <section class="hero" id="inicio"><div class="hero-shade"></div><div class="hero-content"><p class="eyebrow"><span></span> SABOR QUE MARCA MOMENTOS</p><h1>Uma experiência<br>para <em>saborear.</em></h1><p class="hero-copy">Ingredientes selecionados, preparo cuidadoso e aquele sabor que faz você querer voltar.</p><a class="gold-button" href="#cardapio">Explorar cardápio <span>↗</span></a></div><div class="hero-note"><span>01</span><i></i> FEITO COM CUIDADO, SERVIDO COM CARINHO</div></section>
-    <section class="intro section-wrap" id="sobre"><div class="intro-line"></div><p class="eyebrow dark">NOSSA COZINHA</p><h2>O prazer está nos <em>detalhes.</em></h2><p class="intro-copy">Uma seleção especial de pratos preparados para transformar qualquer refeição em um bom momento.</p></section>
-    <section class="menu-section section-wrap" id="cardapio"><div class="section-heading"><div><p class="eyebrow dark">ESCOLHA SEU FAVORITO</p><h2>Nosso <em>cardápio</em></h2></div><p>Feito na hora. Aproveite cada escolha.</p></div><div class="category-list" id="category-list" aria-label="Categorias do cardápio"></div><div class="menu-grid" id="menu-grid" aria-live="polite"></div></section>
-    <section class="closing-banner"><div><p class="eyebrow">BOM GOSTO EM CADA DETALHE</p><h2>Seu próximo prato<br>favorito está aqui.</h2></div><a class="gold-button" href="#cardapio">Ver cardápio <span>↗</span></a></section>
+    <section class="hero" id="inicio"><div class="hero-shade"></div><div class="hero-content"><p class="eyebrow">CASA DOURADA · DESDE SEMPRE À MESA</p><h1>Comida boa.<br><em>Feita para reunir.</em></h1><p class="hero-copy">Pratos preparados com bons ingredientes e atenção a cada detalhe. Escolha o seu e aproveite.</p><a class="primary-button" href="#cardapio">Ver o cardápio <span>↓</span></a></div><div class="hero-caption">SUGESTÕES PREPARADAS NA NOSSA COZINHA</div></section>
+    <section class="intro section-wrap" id="sobre"><p class="eyebrow dark">BEM-VINDO À CASA</p><h2>Uma boa refeição<br>sempre merece tempo.</h2><p class="intro-copy">Reunimos receitas, ingredientes frescos e sabores que combinam com bons encontros. Explore as opções do nosso cardápio.</p></section>
+    <section class="menu-section section-wrap" id="cardapio"><div class="section-heading"><div><p class="eyebrow dark">ESCOLHA E PEÇA</p><h2>Cardápio</h2></div><p>Confira nossas opções e adicione à sacola.</p></div><div class="category-list" id="category-list" aria-label="Categorias do cardápio"></div><div class="menu-grid" id="menu-grid" aria-live="polite"></div></section>
+    <section class="closing-banner"><div><p class="eyebrow">CASA DOURADA</p><h2>Esperamos seu pedido.</h2></div><a class="primary-button" href="#cardapio">Escolher pratos <span>↗</span></a></section>
   </main>
-  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">CD</span><span><strong>CASA DOURADA</strong><small>GASTRONOMIA & AFETO</small></span></a><p>Um bom momento começa à mesa.</p><small>© <span id="year"></span> Casa Dourada. Modelo demonstrativo.</small></footer>
+  <footer class="footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark">CD</span><span><strong>CASA DOURADA</strong><small>RESTAURANTE</small></span></a><p>Obrigado por escolher a nossa casa.</p><small>© <span id="year"></span> Casa Dourada. Modelo demonstrativo.</small></footer>
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="cart-drawer" id="cart-drawer" aria-label="Sua sacola" aria-hidden="true"><div class="drawer-header"><div><p class="eyebrow dark">SEU PEDIDO</p><h2>Minha sacola</h2></div><button id="close-cart" class="close-button" aria-label="Fechar sacola">×</button></div><div class="cart-items" id="cart-items"><div class="empty-cart">Sua sacola está vazia.<br><span>Escolha algo delicioso no cardápio.</span></div></div><div class="cart-summary"><div class="total-line"><span>Subtotal</span><strong id="cart-total">R$ 0,00</strong></div><p class="checkout-note">A entrega e outras taxas serão confirmadas pelo restaurante.</p><button class="checkout-button" id="checkout-button" type="button">Finalizar pelo WhatsApp <span>↗</span></button></div></aside>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Sua sacola" aria-hidden="true"><div class="drawer-header"><div><p class="eyebrow dark">SEU PEDIDO</p><h2>Sua sacola</h2></div><button id="close-cart" class="close-button" aria-label="Fechar sacola">×</button></div><div class="cart-items" id="cart-items"><div class="empty-cart">Sua sacola está vazia.<br><span>Escolha um item do cardápio.</span></div></div><div class="cart-summary"><div class="total-line"><span>Subtotal</span><strong id="cart-total">R$ 0,00</strong></div><p class="checkout-note">Entrega e outras taxas serão confirmadas pelo restaurante.</p><button class="checkout-button" id="checkout-button" type="button">Continuar pelo WhatsApp <span>↗</span></button></div></aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
