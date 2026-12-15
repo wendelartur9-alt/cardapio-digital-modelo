@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "restaurante-comida-caseira/amadeirado/**"
+      - "index.html"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
