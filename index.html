@@ -1,66 +1,463 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10110f">
-  <meta name="description" content="Conheça o cardápio da Casa Dourada: pratos, sabores e bebidas preparados com cuidado.">
-  <title>Casa Dourada | Nosso Cardápio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#24170f">
+  <meta name="description" content="Confira o cardápio do Restaurante Comida Caseira, com opções de comida caseira, carnes, acompanhamentos, bebidas e quentinhas.">
+  <title>Restaurante Comida Caseira | Cardápio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --wood-950: #1b110c;
+      --wood-900: #24170f;
+      --wood-850: #2d1d13;
+      --wood-800: #382417;
+      --wood-700: #503521;
+      --wood-600: #704a2c;
+      --cream: #f5ead8;
+      --cream-soft: #e6d4b9;
+      --muted: #bda487;
+      --gold: #d6a45e;
+      --gold-light: #f0c987;
+      --line: rgba(214, 164, 94, .25);
+      --shadow: 0 18px 48px rgba(0,0,0,.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--cream);
+      background-color: var(--wood-950);
+      background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(153, 99, 53, .25), transparent 55%),
+        repeating-linear-gradient(3deg, rgba(255,255,255,.018) 0 1px, transparent 1px 8px),
+        repeating-linear-gradient(91deg, transparent 0 70px, rgba(0,0,0,.10) 71px 73px, transparent 74px 145px),
+        linear-gradient(135deg, #24170f, #17100b 70%);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+    .shell { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 72px 18px 58px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(21,13,8,.88), rgba(65,41,24,.72), rgba(21,13,8,.88)),
+        repeating-linear-gradient(4deg, #51351f 0 3px, #382316 4px 11px, #4a2f1c 12px 17px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .hero::before {
+      inset: 12px;
+      border: 1px solid rgba(224,179,112,.25);
+    }
+    .hero::after {
+      width: min(620px, 90vw);
+      height: min(620px, 90vw);
+      border: 1px solid rgba(214,164,94,.10);
+      border-radius: 50%;
+      left: 50%; top: 50%;
+      transform: translate(-50%,-43%);
+      box-shadow: 0 0 0 22px rgba(214,164,94,.025), 0 0 0 46px rgba(214,164,94,.02);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+      font: 10px/1.2 Arial, sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      opacity: .8;
+    }
+    h1 {
+      margin: 18px 0 8px;
+      font-size: clamp(39px, 7vw, 72px);
+      line-height: .98;
+      font-weight: 400;
+      letter-spacing: -.035em;
+      text-shadow: 0 5px 25px rgba(0,0,0,.45);
+    }
+    .hero p {
+      margin: 18px 0 0;
+      color: var(--cream-soft);
+      font-size: clamp(15px, 2vw, 18px);
+      font-style: italic;
+    }
+    .hero-rule {
+      width: 76px;
+      height: 2px;
+      margin: 26px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .nav-wrap {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      background: rgba(27,17,12,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 12px 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--wood-600) transparent;
+    }
+    .nav a {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      color: var(--cream-soft);
+      text-decoration: none;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: color .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .nav a:hover, .nav a:focus-visible {
+      color: var(--gold-light);
+      border-color: var(--line);
+      background: rgba(214,164,94,.07);
+      outline: none;
+    }
+
+    main { padding: 34px 0 56px; }
+    .menu-title {
+      margin: 0 0 10px;
+      color: var(--gold-light);
+      text-align: center;
+      font-size: clamp(29px, 4vw, 38px);
+      font-weight: 400;
+      letter-spacing: .015em;
+    }
+    .intro {
+      max-width: 680px;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 15px;
+      font-style: italic;
+    }
+    .menu-section {
+      position: relative;
+      margin: 22px 0;
+      padding: clamp(20px, 3.5vw, 32px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(145deg, rgba(75,49,30,.96), rgba(42,27,18,.98) 65%),
+        repeating-linear-gradient(0deg, transparent 0 8px, rgba(255,255,255,.015) 9px 10px);
+      box-shadow: var(--shadow);
+    }
+    .menu-section::after {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      width: 100px; height: 100px;
+      border-top: 1px solid rgba(240,201,135,.16);
+      border-right: 1px solid rgba(240,201,135,.16);
+      pointer-events: none;
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .section-mark {
+      display: grid;
+      flex: 0 0 42px;
+      width: 42px; height: 42px;
+      place-items: center;
+      border: 1px solid rgba(214,164,94,.42);
+      color: var(--gold-light);
+      font-size: 19px;
+    }
+    h2 {
+      margin: 0;
+      color: var(--gold-light);
+      font-size: clamp(23px, 3vw, 29px);
+      font-weight: 400;
+      letter-spacing: -.015em;
+    }
+    .section-kicker {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font: 9px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 38px;
+    }
+    .item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(214,164,94,.15);
+      color: var(--cream);
+      font-size: 17px;
+    }
+    .item-name { min-width: 0; }
+    .price {
+      flex: 0 0 auto;
+      color: var(--gold-light);
+      white-space: nowrap;
+      font-size: 16px;
+    }
+    .feature-section {
+      border-color: rgba(240,201,135,.42);
+      background:
+        linear-gradient(135deg, rgba(96,62,35,.98), rgba(42,27,18,.98)),
+        repeating-linear-gradient(2deg, transparent 0 7px, rgba(255,255,255,.025) 8px 9px);
+    }
+    .quentinha-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+    .quentinha-card {
+      padding: 20px;
+      border: 1px solid rgba(240,201,135,.3);
+      background: rgba(24,15,10,.36);
+    }
+    .quentinha-card h3 {
+      margin: 0 0 6px;
+      color: var(--cream);
+      font-size: 19px;
+      font-weight: 400;
+    }
+    .quentinha-card .price {
+      display: block;
+      margin: 8px 0;
+      font-size: 25px;
+    }
+    .quentinha-card p {
+      margin: 0;
+      color: var(--cream-soft);
+      font-size: 14px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .info-card {
+      padding: 22px;
+      text-align: center;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, #382417, #25180f);
+      box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    }
+    .info-label {
+      display: block;
+      color: var(--muted);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .info-value {
+      display: block;
+      margin-top: 8px;
+      color: var(--gold-light);
+      font-size: clamp(21px, 3vw, 27px);
+    }
+    footer {
+      padding: 34px 18px 42px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background: rgba(15,9,6,.35);
+      color: var(--cream-soft);
+      font-style: italic;
+    }
+    .footer-name {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--gold-light);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 58px 18px 46px; }
+      .shell { width: min(100% - 24px, 1080px); }
+      .nav { justify-content: flex-start; }
+      .nav a { padding: 9px 11px; }
+      main { padding-top: 25px; }
+      .items, .quentinha-grid, .info-grid { grid-template-columns: 1fr; }
+      .item { font-size: 16px; }
+      .menu-section { margin: 16px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#inicio"><span class="brand-symbol">✦</span><span><strong id="restaurant-name">CASA DOURADA</strong><small>COZINHA & SABOR</small></span></a>
-    <nav aria-label="Navegação do cardápio"><a href="#cardapio">Cardápio</a><a href="#rodape">Contato</a></nav>
+  <header class="hero">
+    <div class="eyebrow">Comida feita com carinho</div>
+    <h1>Restaurante<br>Comida Caseira</h1>
+    <p>Bom dia! Seja bem-vindo à nossa mesa.</p>
+    <div class="hero-rule" aria-hidden="true"></div>
   </header>
 
-  <main id="inicio">
-    <section class="cover">
-      <div class="cover-photo" aria-hidden="true"></div>
-      <div class="cover-content">
-        <p class="script-note">feito com carinho, servido com sabor</p>
-        <p class="cover-kicker">BEM-VINDO À CASA DOURADA</p>
-        <h1>MENU <span>DA CASA</span></h1>
-        <p class="cover-subtitle">SABOR • QUALIDADE • MOMENTOS ESPECIAIS</p>
-        <div class="gold-rule"><span>✦</span></div>
+  <div class="nav-wrap">
+    <nav class="nav shell" aria-label="Navegação do cardápio">
+      <a href="#caseira">Comida caseira</a>
+      <a href="#carnes">Carnes</a>
+      <a href="#verduras">Verduras</a>
+      <a href="#bebidas">Bebidas</a>
+      <a href="#sobremesas">Sobremesas</a>
+      <a href="#quentinhas">Quentinhas</a>
+    </nav>
+  </div>
+
+  <main class="shell">
+    <h2 class="menu-title">Cardápio</h2>
+    <p class="intro">Confira nossas opções de comida caseira, preparadas para deixar sua refeição ainda mais especial.</p>
+
+    <section class="menu-section" id="caseira">
+      <div class="section-heading">
+        <span class="section-mark" aria-hidden="true">✦</span>
+        <div><h2>Comida caseira</h2><span class="section-kicker">Sabores da nossa cozinha</span></div>
       </div>
-      <p class="cover-side">BONS MOMENTOS COMEÇAM À MESA</p>
+      <div class="items">
+        <div class="item"><span class="item-name">Feijão mulato</span></div>
+        <div class="item"><span class="item-name">Feijão macassar</span></div>
+        <div class="item"><span class="item-name">Feijão preto</span></div>
+        <div class="item"><span class="item-name">Arroz</span></div>
+        <div class="item"><span class="item-name">Arroz refogado</span></div>
+        <div class="item"><span class="item-name">Arroz integral</span></div>
+        <div class="item"><span class="item-name">Arroz branco</span></div>
+        <div class="item"><span class="item-name">Macarrão</span></div>
+        <div class="item"><span class="item-name">Purê</span></div>
+      </div>
     </section>
 
-    <section class="menu-intro" id="cardapio">
-      <p class="eyebrow">NOSSO MENU</p>
-      <h2>Escolha pelo olhar.<br><em>Descubra pelo sabor.</em></h2>
-      <p>Conheça nossas opções, preparadas para transformar qualquer momento em uma boa refeição.</p>
+    <section class="menu-section" id="carnes">
+      <div class="section-heading">
+        <span class="section-mark" aria-hidden="true">✦</span>
+        <div><h2>Carnes</h2><span class="section-kicker">Opções preparadas com cuidado</span></div>
+      </div>
+      <div class="items">
+        <div class="item"><span class="item-name">Galinha assada</span></div>
+        <div class="item"><span class="item-name">Galinha cabidela</span></div>
+        <div class="item"><span class="item-name">Frango empanado</span></div>
+        <div class="item"><span class="item-name">Carne ao molho</span></div>
+        <div class="item"><span class="item-name">Galinha guisada</span></div>
+        <div class="item"><span class="item-name">Isca de fígado</span></div>
+      </div>
     </section>
 
-    <section class="menu-board" aria-label="Cardápio completo">
-      <div id="menu-sections" class="menu-sections"></div>
+    <section class="menu-section" id="verduras">
+      <div class="section-heading">
+        <span class="section-mark" aria-hidden="true">✦</span>
+        <div><h2>Verduras</h2><span class="section-kicker">Acompanhamentos</span></div>
+      </div>
+      <div class="items">
+        <div class="item"><span class="item-name">Verduras verdes</span></div>
+        <div class="item"><span class="item-name">Legume cozido</span></div>
+        <div class="item"><span class="item-name">Cebola refogada</span></div>
+        <div class="item"><span class="item-name">Beterraba com cenoura</span></div>
+      </div>
     </section>
 
-    <section class="bottom-message">
-      <span class="bottom-star">✦</span>
-      <p class="script-note">Uma mesa cheia, uma boa conversa</p>
-      <h2>O melhor sabor é<br><em>compartilhar.</em></h2>
-      <span class="bottom-star">✦</span>
+    <section class="menu-section" id="bebidas">
+      <div class="section-heading">
+        <span class="section-mark" aria-hidden="true">✦</span>
+        <div><h2>Refrigerantes e bebidas</h2><span class="section-kicker">Bebidas para acompanhar</span></div>
+      </div>
+      <div class="items">
+        <div class="item"><span class="item-name">Coca lata</span><span class="price">R$ 5,00</span></div>
+        <div class="item"><span class="item-name">Fanta uva</span><span class="price">R$ 5,00</span></div>
+        <div class="item"><span class="item-name">Fanta laranja</span><span class="price">R$ 5,00</span></div>
+        <div class="item"><span class="item-name">Coca de meio litro</span><span class="price">R$ 6,00</span></div>
+        <div class="item"><span class="item-name">Coca de 1 litro</span><span class="price">R$ 10,00</span></div>
+        <div class="item"><span class="item-name">H2O</span><span class="price">R$ 6,00</span></div>
+        <div class="item"><span class="item-name">KS</span><span class="price">R$ 3,50</span></div>
+        <div class="item"><span class="item-name">Coca PET</span><span class="price">R$ 3,00</span></div>
+        <div class="item"><span class="item-name">Sucos</span><span class="price">R$ 8,00</span></div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="sobremesas">
+      <div class="section-heading">
+        <span class="section-mark" aria-hidden="true">✦</span>
+        <div><h2>Sobremesas</h2><span class="section-kicker">Para finalizar sua refeição</span></div>
+      </div>
+      <div class="items">
+        <div class="item"><span class="item-name">Sobremesas</span><span class="price">R$ 8,00</span></div>
+      </div>
+    </section>
+
+    <section class="menu-section feature-section" id="quentinhas">
+      <div class="section-heading">
+        <span class="section-mark" aria-hidden="true">✦</span>
+        <div><h2>Quentinhas</h2><span class="section-kicker">Duas opções de carne</span></div>
+      </div>
+      <div class="quentinha-grid">
+        <article class="quentinha-card">
+          <h3>Quentinha</h3>
+          <span class="price">R$ 20,00</span>
+          <p>Duas opções de carne.</p>
+        </article>
+        <article class="quentinha-card">
+          <h3>Quentinha</h3>
+          <span class="price">R$ 15,00</span>
+          <p>Duas opções de carne.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="info-grid" aria-label="Informações do restaurante">
+      <div class="info-card">
+        <span class="info-label">Taxa de entrega</span>
+        <strong class="info-value">R$ 5,00</strong>
+      </div>
+      <div class="info-card">
+        <span class="info-label">Horário de funcionamento</span>
+        <strong class="info-value">11:00 às 14:30</strong>
+      </div>
     </section>
   </main>
 
-  <footer id="rodape">
-    <div class="footer-brand"><span class="brand-symbol">✦</span><strong id="footer-name">CASA DOURADA</strong></div>
-    <p>Obrigado pela preferência. Será um prazer receber você!</p>
-    <div class="social-actions" aria-label="Canais de contato">
-      <a class="social-button whatsapp-button" id="whatsapp-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
-        <span class="social-icon" aria-hidden="true">◉</span><span><strong>WhatsApp</strong><small>Fale com a gente</small></span>
-      </a>
-      <a class="social-button instagram-button" id="instagram-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
-        <span class="social-icon" aria-hidden="true">◎</span><span><strong>Instagram</strong><small>Acompanhe novidades</small></span>
-      </a>
-    </div>
-    <small>© <span id="year"></span> <span id="footer-name-copy">Casa Dourada</span> · Cardápio demonstrativo</small>
+  <footer>
+    <span class="footer-name">Restaurante Comida Caseira</span>
+    Obrigado pela preferência. Faça seus pedidos. Tenha um ótimo dia!
   </footer>
-  <script src="script.js"></script>
 </body>
 </html>
