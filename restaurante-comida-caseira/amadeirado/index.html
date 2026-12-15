@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#24170f">
-  <meta name="description" content="Confira o cardápio do Restaurante Comida Caseira, com opções de comida caseira, carnes, acompanhamentos, bebidas e quentinhas.">
+  <meta name="description" content="Confira o cardápio do Restaurante Comida Caseira: comida caseira, carnes, acompanhamentos, bebidas, sobremesas e quentinhas.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wendelartur9-alt.github.io/cardapio-digital-modelo/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Restaurante Comida Caseira | Cardápio">
+  <meta property="og:description" content="Confira nosso cardápio de comida caseira, bebidas, sobremesas e quentinhas.">
+  <meta property="og:url" content="https://wendelartur9-alt.github.io/cardapio-digital-modelo/">
   <title>Restaurante Comida Caseira | Cardápio</title>
   <style>
     :root {
@@ -53,6 +59,16 @@
         linear-gradient(90deg, rgba(21,13,8,.88), rgba(65,41,24,.72), rgba(21,13,8,.88)),
         repeating-linear-gradient(4deg, #51351f 0 3px, #382316 4px 11px, #4a2f1c 12px 17px);
       box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    }
+    .hero { animation: hero-enter .9s ease both; }
+    .hero-rule { animation: rule-glow 3.2s ease-in-out infinite; }
+    @keyframes hero-enter {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes rule-glow {
+      0%, 100% { opacity: .65; box-shadow: 0 0 0 rgba(240,201,135,0); }
+      50% { opacity: 1; box-shadow: 0 0 16px rgba(240,201,135,.3); }
     }
     .hero::before, .hero::after {
       content: "";
@@ -174,6 +190,12 @@
         repeating-linear-gradient(0deg, transparent 0 8px, rgba(255,255,255,.015) 9px 10px);
       box-shadow: var(--shadow);
     }
+    .js-motion .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .js-motion .reveal.is-visible { opacity: 1; transform: translateY(0); }
     .menu-section::after {
       content: "";
       position: absolute;
@@ -318,6 +340,8 @@
       .nav a { padding: 9px 11px; }
       main { padding-top: 25px; }
       .items, .quentinha-grid, .info-grid { grid-template-columns: 1fr; }
+      .photo-strip { grid-template-columns: 1fr; gap: 12px; }
+      .photo-card img { height: 210px; }
       .item { font-size: 16px; }
       .menu-section { margin: 16px 0; }
     }
@@ -350,7 +374,23 @@
     <h2 class="menu-title">Cardápio</h2>
     <p class="intro">Confira nossas opções de comida caseira, preparadas para deixar sua refeição ainda mais especial.</p>
 
-    <section class="menu-section" id="caseira">
+    <div class="photo-strip" aria-label="Imagens ilustrativas de refeições">
+      <figure class="photo-card">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82" alt="Imagem ilustrativa de uma refeição com acompanhamentos" loading="lazy" decoding="async">
+        <figcaption>Comida caseira</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=82" alt="Imagem ilustrativa de alimentos frescos e acompanhamentos" loading="lazy" decoding="async">
+        <figcaption>Ingredientes e acompanhamentos</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82" alt="Imagem ilustrativa de uma refeição preparada" loading="lazy" decoding="async">
+        <figcaption>Uma boa refeição</figcaption>
+      </figure>
+    </div>
+    <p class="photo-note">Imagens ilustrativas — os pratos podem ser diferentes das fotos.</p>
+
+    <section class="menu-section reveal" id="caseira">
       <div class="section-heading">
         <span class="section-mark" aria-hidden="true">✦</span>
         <div><h2>Comida caseira</h2><span class="section-kicker">Sabores da nossa cozinha</span></div>
@@ -368,7 +408,7 @@
       </div>
     </section>
 
-    <section class="menu-section" id="carnes">
+    <section class="menu-section reveal" id="carnes">
       <div class="section-heading">
         <span class="section-mark" aria-hidden="true">✦</span>
         <div><h2>Carnes</h2><span class="section-kicker">Opções preparadas com cuidado</span></div>
@@ -383,7 +423,7 @@
       </div>
     </section>
 
-    <section class="menu-section" id="verduras">
+    <section class="menu-section reveal" id="verduras">
       <div class="section-heading">
         <span class="section-mark" aria-hidden="true">✦</span>
         <div><h2>Verduras</h2><span class="section-kicker">Acompanhamentos</span></div>
@@ -396,7 +436,7 @@
       </div>
     </section>
 
-    <section class="menu-section" id="bebidas">
+    <section class="menu-section reveal" id="bebidas">
       <div class="section-heading">
         <span class="section-mark" aria-hidden="true">✦</span>
         <div><h2>Refrigerantes e bebidas</h2><span class="section-kicker">Bebidas para acompanhar</span></div>
@@ -414,7 +454,7 @@
       </div>
     </section>
 
-    <section class="menu-section" id="sobremesas">
+    <section class="menu-section reveal" id="sobremesas">
       <div class="section-heading">
         <span class="section-mark" aria-hidden="true">✦</span>
         <div><h2>Sobremesas</h2><span class="section-kicker">Para finalizar sua refeição</span></div>
@@ -443,7 +483,7 @@
       </div>
     </section>
 
-    <section class="info-grid" aria-label="Informações do restaurante">
+    <section class="info-grid reveal" aria-label="Informações do restaurante">
       <div class="info-card">
         <span class="info-label">Taxa de entrega</span>
         <strong class="info-value">R$ 5,00</strong>
@@ -459,5 +499,25 @@
     <span class="footer-name">Restaurante Comida Caseira</span>
     Obrigado pela preferência. Faça seus pedidos. Tenha um ótimo dia!
   </footer>
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const sections = document.querySelectorAll('.reveal');
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        sections.forEach(section => section.classList.add('is-visible'));
+        return;
+      }
+      document.body.classList.add('js-motion');
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      sections.forEach(section => observer.observe(section));
+    })();
+  </script>
 </body>
 </html>
