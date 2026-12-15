@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wendelartur9-alt.github.io/cardapio-digital-modelo/sitemap.xml
