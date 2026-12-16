@@ -163,6 +163,29 @@
       outline: none;
     }
 
+
+    .day-picker {
+      margin: 0 auto 28px;
+      padding: 22px clamp(16px, 3vw, 28px);
+      border: 1px solid rgba(240,201,135,.48);
+      background: linear-gradient(135deg, rgba(83,54,32,.98), rgba(35,22,14,.98));
+      box-shadow: 0 14px 34px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.04);
+    }
+    .day-picker-heading { display:flex; align-items:center; justify-content:center; gap:12px; text-align:left; }
+    .today-indicator { width:10px; height:10px; flex:0 0 10px; border-radius:50%; background:#8fc58a; box-shadow:0 0 0 5px rgba(143,197,138,.12), 0 0 15px rgba(143,197,138,.45); }
+    .day-picker-kicker { margin:0 0 3px; color:var(--gold-light); font:10px Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+    .day-picker-heading h2 { color:var(--cream); font-size:clamp(23px,3vw,30px); }
+    .day-tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .day-tab { min-width:150px; padding:13px 18px; border:1px solid rgba(214,164,94,.4); border-radius:3px; background:rgba(20,13,9,.48); color:var(--cream-soft); cursor:pointer; font:600 13px Arial,sans-serif; letter-spacing:.04em; transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease; }
+    .day-tab span { color:var(--gold-light); }
+    .day-tab:hover { border-color:var(--gold-light); transform:translateY(-1px); }
+    .day-tab.is-active { color:#21150d; border-color:var(--gold-light); background:linear-gradient(135deg,var(--gold-light),var(--gold)); box-shadow:0 5px 18px rgba(214,164,94,.2); }
+    .day-tab.is-active span { color:#382417; }
+    .day-picker-hint { margin:12px 0 0; color:var(--muted); text-align:center; font:12px Arial,sans-serif; }
+    .day-panel[hidden] { display:none !important; }
+    @media (max-width:640px) { .day-picker { padding:19px 14px; } .day-tabs { display:grid; grid-template-columns:1fr 1fr; } .day-tab { min-width:0; padding:13px 8px; font-size:12px; } }
+    @media (prefers-reduced-motion:reduce) { .day-tab { transition:none; } .day-tab:hover { transform:none; } }
+
     main { padding: 34px 0 56px; }
     .menu-title {
       margin: 0 0 10px;
@@ -373,7 +396,20 @@
 
   <main class="shell">
     <h2 class="menu-title">Cardápio</h2>
-    <p class="intro">Confira nossas opções de comida caseira, preparadas para deixar sua refeição ainda mais especial.</p>
+    <p class="intro">Confira as opções de cada dia e escolha o cardápio que deseja consultar.</p>
+
+    <section class="day-picker" aria-labelledby="day-picker-title">
+      <div class="day-picker-heading">
+        <span class="today-indicator" aria-hidden="true"></span>
+        <div><p class="day-picker-kicker">Consulte por dia</p><h2 id="day-picker-title">Cardápio de hoje</h2></div>
+      </div>
+      <div class="day-tabs" role="tablist" aria-label="Escolha o dia do cardápio">
+        <button class="day-tab is-active" id="tab-quarta" type="button" role="tab" aria-selected="true" aria-controls="menu-quarta" data-day-target="quarta">Quarta-feira <span>• Hoje</span></button>
+        <button class="day-tab" id="tab-terca" type="button" role="tab" aria-selected="false" aria-controls="menu-terca" data-day-target="terca" tabindex="-1">Terça-feira</button>
+      </div>
+      <p class="day-picker-hint">Toque em um dia para consultar as opções disponíveis.</p>
+    </section>
+
 
     <div class="photo-strip" aria-label="Imagens ilustrativas de refeições">
       <figure class="photo-card">
@@ -391,51 +427,81 @@
     </div>
     <p class="photo-note">Imagens ilustrativas — os pratos podem ser diferentes das fotos.</p>
 
-    <section class="menu-section reveal" id="caseira">
-      <div class="section-heading">
-        <span class="section-mark" aria-hidden="true">✦</span>
-        <div><h2>Comida caseira</h2><span class="section-kicker">Sabores da nossa cozinha</span></div>
-      </div>
-      <div class="items">
-        <div class="item"><span class="item-name">Feijão mulato</span></div>
-        <div class="item"><span class="item-name">Feijão macassar</span></div>
-        <div class="item"><span class="item-name">Feijão preto</span></div>
-        <div class="item"><span class="item-name">Arroz</span></div>
-        <div class="item"><span class="item-name">Arroz refogado</span></div>
-        <div class="item"><span class="item-name">Arroz integral</span></div>
-        <div class="item"><span class="item-name">Arroz branco</span></div>
-        <div class="item"><span class="item-name">Macarrão</span></div>
-        <div class="item"><span class="item-name">Purê</span></div>
-      </div>
-    </section>
 
-    <section class="menu-section reveal" id="carnes">
-      <div class="section-heading">
-        <span class="section-mark" aria-hidden="true">✦</span>
-        <div><h2>Carnes</h2><span class="section-kicker">Opções preparadas com cuidado</span></div>
+      <div class="day-panel" id="menu-quarta" role="tabpanel" aria-labelledby="tab-quarta" data-day-panel="quarta">
+        <section class="menu-section reveal" id="caseira">
+          <div class="section-heading"><span class="section-mark" aria-hidden="true">✦</span><div><h2>Comida caseira</h2><span class="section-kicker">Cardápio de quarta-feira</span></div></div>
+          <div class="items">
+            <div class="item"><span class="item-name">Feijão mulato</span></div>
+            <div class="item"><span class="item-name">Feijão preto</span></div>
+            <div class="item"><span class="item-name">Feijão macassar</span></div>
+            <div class="item"><span class="item-name">Fava</span></div>
+            <div class="item"><span class="item-name">Arroz</span></div>
+            <div class="item"><span class="item-name">Arroz refogado 🍚</span></div>
+            <div class="item"><span class="item-name">Arroz branco 🍚</span></div>
+            <div class="item"><span class="item-name">Macarrão</span></div>
+            <div class="item"><span class="item-name">Arroz integral</span></div>
+            <div class="item"><span class="item-name">Purê</span></div>
+          </div>
+        </section>
+        <section class="menu-section reveal" id="carnes">
+          <div class="section-heading"><span class="section-mark" aria-hidden="true">✦</span><div><h2>Carnes</h2><span class="section-kicker">Opções de quarta-feira</span></div></div>
+          <div class="items">
+            <div class="item"><span class="item-name">Galinha assada</span></div>
+            <div class="item"><span class="item-name">Galinha guisada</span></div>
+            <div class="item"><span class="item-name">Galinha cabidela 🍗</span></div>
+            <div class="item"><span class="item-name">Frango empanado</span></div>
+            <div class="item"><span class="item-name">Carne ao molho</span></div>
+            <div class="item"><span class="item-name">Isca de fígado</span></div>
+            <div class="item"><span class="item-name">Peixe frito</span></div>
+          </div>
+        </section>
+        <section class="menu-section reveal" id="verduras">
+          <div class="section-heading"><span class="section-mark" aria-hidden="true">✦</span><div><h2>Verduras</h2><span class="section-kicker">Acompanhamentos</span></div></div>
+          <div class="items">
+            <div class="item"><span class="item-name">Verduras verdes 🥙</span></div>
+            <div class="item"><span class="item-name">Legume cozido 🥗</span></div>
+            <div class="item"><span class="item-name">Cebola refogada</span></div>
+            <div class="item"><span class="item-name">Beterraba com cenoura 🥕</span></div>
+          </div>
+        </section>
       </div>
-      <div class="items">
-        <div class="item"><span class="item-name">Galinha assada</span></div>
-        <div class="item"><span class="item-name">Galinha cabidela</span></div>
-        <div class="item"><span class="item-name">Frango empanado</span></div>
-        <div class="item"><span class="item-name">Carne ao molho</span></div>
-        <div class="item"><span class="item-name">Galinha guisada</span></div>
-        <div class="item"><span class="item-name">Isca de fígado</span></div>
+      <div class="day-panel" id="menu-terca" role="tabpanel" aria-labelledby="tab-terca" data-day-panel="terca" hidden>
+        <section class="menu-section reveal" id="caseira-terca">
+          <div class="section-heading"><span class="section-mark" aria-hidden="true">✦</span><div><h2>Comida caseira</h2><span class="section-kicker">Cardápio de terça-feira</span></div></div>
+          <div class="items">
+            <div class="item"><span class="item-name">Feijão mulato</span></div>
+            <div class="item"><span class="item-name">Feijão macassar</span></div>
+            <div class="item"><span class="item-name">Feijão preto</span></div>
+            <div class="item"><span class="item-name">Arroz</span></div>
+            <div class="item"><span class="item-name">Arroz refogado</span></div>
+            <div class="item"><span class="item-name">Arroz integral</span></div>
+            <div class="item"><span class="item-name">Arroz branco</span></div>
+            <div class="item"><span class="item-name">Macarrão</span></div>
+            <div class="item"><span class="item-name">Purê</span></div>
+          </div>
+        </section>
+        <section class="menu-section reveal" id="carnes-terca">
+          <div class="section-heading"><span class="section-mark" aria-hidden="true">✦</span><div><h2>Carnes</h2><span class="section-kicker">Opções de terça-feira</span></div></div>
+          <div class="items">
+            <div class="item"><span class="item-name">Galinha assada</span></div>
+            <div class="item"><span class="item-name">Galinha cabidela</span></div>
+            <div class="item"><span class="item-name">Frango empanado</span></div>
+            <div class="item"><span class="item-name">Carne ao molho</span></div>
+            <div class="item"><span class="item-name">Galinha guisada</span></div>
+            <div class="item"><span class="item-name">Isca de fígado</span></div>
+          </div>
+        </section>
+        <section class="menu-section reveal" id="verduras-terca">
+          <div class="section-heading"><span class="section-mark" aria-hidden="true">✦</span><div><h2>Verduras</h2><span class="section-kicker">Acompanhamentos</span></div></div>
+          <div class="items">
+            <div class="item"><span class="item-name">Verduras verdes</span></div>
+            <div class="item"><span class="item-name">Legume cozido</span></div>
+            <div class="item"><span class="item-name">Cebola refogada</span></div>
+            <div class="item"><span class="item-name">Beterraba com cenoura</span></div>
+          </div>
+        </section>
       </div>
-    </section>
-
-    <section class="menu-section reveal" id="verduras">
-      <div class="section-heading">
-        <span class="section-mark" aria-hidden="true">✦</span>
-        <div><h2>Verduras</h2><span class="section-kicker">Acompanhamentos</span></div>
-      </div>
-      <div class="items">
-        <div class="item"><span class="item-name">Verduras verdes</span></div>
-        <div class="item"><span class="item-name">Legume cozido</span></div>
-        <div class="item"><span class="item-name">Cebola refogada</span></div>
-        <div class="item"><span class="item-name">Beterraba com cenoura</span></div>
-      </div>
-    </section>
 
     <section class="menu-section reveal" id="bebidas">
       <div class="section-heading">
@@ -502,6 +568,24 @@
   </footer>
   <script>
     (() => {
+      const dayTabs = document.querySelectorAll('[data-day-target]');
+      const dayPanels = document.querySelectorAll('[data-day-panel]');
+      dayTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const selectedDay = tab.dataset.dayTarget;
+          dayTabs.forEach(item => {
+            const active = item === tab;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-selected', String(active));
+            item.tabIndex = active ? 0 : -1;
+          });
+          dayPanels.forEach(panel => {
+            panel.hidden = panel.dataset.dayPanel !== selectedDay;
+          });
+          const heading = document.getElementById('day-picker-title');
+          if (heading) heading.textContent = selectedDay === 'quarta' ? 'Cardápio de hoje' : 'Cardápio de terça-feira';
+        });
+      });
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const sections = document.querySelectorAll('.reveal');
       if (reduceMotion || !('IntersectionObserver' in window)) {
