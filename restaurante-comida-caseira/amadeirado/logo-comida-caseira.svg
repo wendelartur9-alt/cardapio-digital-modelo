@@ -1,36 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
-<title id="title">Restaurante Comida Caseira</title>
-<desc id="desc">Logo circular elegante em marrom e dourado, com o nome Restaurante Comida Caseira, uma panela de comida e o slogan O Prazer de Comer Bem.</desc>
+<title id="title">Restaurante Comida Caseira</title><desc id="desc">Emblema marrom e dourado com o nome Restaurante Comida Caseira, uma panela de comida e o slogan O Prazer de Comer Bem.</desc>
 <defs>
- <linearGradient id="gold" x2="0.9" y2="1"><stop stop-color="#ffe8a0"/><stop offset=".5" stop-color="#d9a64c"/><stop offset="1" stop-color="#95601f"/></linearGradient>
+ <linearGradient id="gold" x2=".9" y2="1"><stop stop-color="#ffe9a5"/><stop offset=".5" stop-color="#d9a64c"/><stop offset="1" stop-color="#95601f"/></linearGradient>
  <radialGradient id="brown"><stop stop-color="#633a25"/><stop offset="1" stop-color="#24120c"/></radialGradient>
  <linearGradient id="pot" x2="0" y2="1"><stop stop-color="#f4774e"/><stop offset="1" stop-color="#a72d1d"/></linearGradient>
- <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
 </defs>
-<circle cx="300" cy="300" r="286" fill="#000" opacity=".3" filter="url(#soft)"/>
-<circle cx="300" cy="300" r="282" fill="url(#gold)"/>
-<circle cx="300" cy="300" r="268" fill="url(#brown)" stroke="#4b2919" stroke-width="5"/>
-<circle cx="300" cy="300" r="249" fill="none" stroke="#f5d98e" stroke-width="3"/>
-<path d="M91 185 Q300 95 509 185 L509 399 Q300 485 91 399Z" fill="#f7edda" stroke="url(#gold)" stroke-width="7"/>
-<text x="300" y="151" text-anchor="middle" fill="#482819" font-family="Georgia,serif" font-size="39" font-weight="bold" letter-spacing="3">RESTAURANTE</text>
-<text x="300" y="244" text-anchor="middle" fill="#482819" font-family="Georgia,serif" font-size="78" font-weight="bold" letter-spacing="1">COMIDA</text>
-<g transform="translate(300 326)">
- <ellipse cx="0" cy="59" rx="112" ry="13" fill="#6a3b22" opacity=".18"/>
- <path d="M-83 -5 Q-126 -28 -128 10 Q-128 36 -91 29 M83 -5 Q126 -28 128 10 Q128 36 91 29" fill="none" stroke="#a83221" stroke-width="15" stroke-linecap="round"/>
- <path d="M-86 -5 Q-82 -48 0 -52 Q82 -48 86 -5 L70 47 Q0 68 -70 47Z" fill="url(#pot)" stroke="#702719" stroke-width="8"/>
- <ellipse cx="0" cy="-6" rx="82" ry="32" fill="#6d2d20" stroke="#e16a42" stroke-width="7"/>
- <ellipse cx="0" cy="-11" rx="65" ry="21" fill="#f5cd65" stroke="#482719" stroke-width="5"/>
- <g fill="#8c4523"><ellipse cx="-29" cy="-13" rx="12" ry="7"/><ellipse cx="3" cy="-20" rx="12" ry="7"/><ellipse cx="31" cy="-8" rx="12" ry="7"/><ellipse cx="-2" cy="-1" rx="10" ry="6"/></g>
- <path d="M28 -31 Q58 -63 87 -75" fill="none" stroke="#fff8e9" stroke-width="9" stroke-linecap="round"/>
- <path d="M79 -81 Q102 -96 110 -83 Q111 -68 91 -63" fill="#dce5e8" stroke="#5a392b" stroke-width="3"/>
- <path d="M-30 -58 Q-46 -79 -29 -95 M4 -60 Q-7 -82 7 -101 M36 -57 Q54 -78 41 -94" fill="none" stroke="#fff8e9" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+<circle cx="300" cy="300" r="282" fill="url(#gold)"/><circle cx="300" cy="300" r="268" fill="url(#brown)" stroke="#4b2919" stroke-width="5"/><circle cx="300" cy="300" r="249" fill="none" stroke="#f5d98e" stroke-width="3"/>
+<text x="300" y="137" text-anchor="middle" fill="#f4d27b" font-family="Georgia,serif" font-size="36" font-weight="bold" letter-spacing="3">RESTAURANTE</text>
+<path d="M88 177 Q300 150 512 177 L512 421 Q300 450 88 421Z" fill="#f7edda" stroke="url(#gold)" stroke-width="7"/>
+<text x="300" y="242" text-anchor="middle" fill="#482819" font-family="Georgia,serif" font-size="77" font-weight="bold" letter-spacing="1">COMIDA</text>
+<g transform="translate(300 323)">
+ <ellipse cx="0" cy="58" rx="106" ry="12" fill="#6a3b22" opacity=".15"/>
+ <path d="M-75 -5 Q-116 -27 -119 9 Q-119 33 -84 27 M75 -5 Q116 -27 119 9 Q119 33 84 27" fill="none" stroke="#a83221" stroke-width="14" stroke-linecap="round"/>
+ <path d="M-82 -5 Q-78 -46 0 -50 Q78 -46 82 -5 L67 43 Q0 64 -67 43Z" fill="url(#pot)" stroke="#702719" stroke-width="8"/>
+ <ellipse cx="0" cy="-7" rx="78" ry="30" fill="#6d2d20" stroke="#e16a42" stroke-width="7"/>
+ <ellipse cx="0" cy="-12" rx="61" ry="20" fill="#f5cd65" stroke="#482719" stroke-width="5"/>
+ <g fill="#8c4523"><ellipse cx="-28" cy="-14" rx="11" ry="7"/><ellipse cx="3" cy="-20" rx="11" ry="7"/><ellipse cx="29" cy="-9" rx="11" ry="7"/><ellipse cx="-2" cy="-2" rx="9" ry="5"/></g>
+ <path d="M27 -32 Q55 -61 83 -73" fill="none" stroke="#fff8e9" stroke-width="8" stroke-linecap="round"/>
+ <path d="M76 -79 Q98 -93 106 -81 Q108 -67 89 -62" fill="#dce5e8" stroke="#5a392b" stroke-width="3"/>
+ <path d="M-28 -56 Q-43 -75 -28 -91 M4 -58 Q-7 -78 7 -96 M34 -55 Q51 -74 39 -89" fill="none" stroke="#fff8e9" stroke-width="6" stroke-linecap="round" opacity=".9"/>
 </g>
-<text x="300" y="443" text-anchor="middle" fill="#482819" font-family="Georgia,serif" font-size="77" font-weight="bold" letter-spacing="1">CASEIRA</text>
-<path d="M75 458 Q300 425 525 458 L496 523 Q300 552 104 523Z" fill="#32190f" stroke="url(#gold)" stroke-width="7"/>
-<text x="300" y="500" text-anchor="middle" fill="#f5d16d" font-family="Georgia,serif" font-size="28" font-style="italic" font-weight="bold">O Prazer de Comer Bem!</text>
-<g stroke="#eac36d" stroke-width="5" fill="none" stroke-linecap="round">
- <path d="M194 548 v28 M184 548 v17 M204 548 v17 M184 565 q10 11 20 0"/>
- <circle cx="300" cy="563" r="22"/><circle cx="300" cy="563" r="14"/>
- <path d="M406 548 v28"/>
-</g>
+<text x="300" y="451" text-anchor="middle" fill="#482819" font-family="Georgia,serif" font-size="72" font-weight="bold" letter-spacing="1">CASEIRA</text>
+<path d="M77 468 Q300 440 523 468 L496 528 Q300 553 104 528Z" fill="#32190f" stroke="url(#gold)" stroke-width="7"/>
+<text x="300" y="507" text-anchor="middle" fill="#f5d16d" font-family="Georgia,serif" font-size="27" font-style="italic" font-weight="bold">O Prazer de Comer Bem!</text>
+<g stroke="#eac36d" stroke-width="5" fill="none" stroke-linecap="round"><path d="M194 550 v25 M184 550 v16 M204 550 v16 M184 566 q10 10 20 0"/><circle cx="300" cy="563" r="20"/><circle cx="300" cy="563" r="13"/><path d="M406 550 v25"/></g>
 </svg>
