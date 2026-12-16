@@ -1,29 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
-<title id="title">Restaurante Comida Caseira</title><desc id="desc">Emblema circular marrom e dourado, panela de comida, talheres e slogan O Prazer de Comer Bem.</desc>
+<title id="title">Restaurante Comida Caseira</title>
+<desc id="desc">Logo circular elegante em marrom e dourado, com o nome Restaurante Comida Caseira, uma panela de comida e o slogan O Prazer de Comer Bem.</desc>
 <defs>
-<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#d69a32"/><stop offset="1" stop-color="#8d551b"/></linearGradient>
-<linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf3"/><stop offset="1" stop-color="#eadbbd"/></linearGradient>
-<linearGradient id="brown" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#512819"/><stop offset="1" stop-color="#1c0d09"/></linearGradient>
-<linearGradient id="pot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f36c42"/><stop offset="1" stop-color="#9f271b"/></linearGradient>
-<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+ <linearGradient id="gold" x2="0.9" y2="1"><stop stop-color="#ffe8a0"/><stop offset=".5" stop-color="#d9a64c"/><stop offset="1" stop-color="#95601f"/></linearGradient>
+ <radialGradient id="brown"><stop stop-color="#633a25"/><stop offset="1" stop-color="#24120c"/></radialGradient>
+ <linearGradient id="pot" x2="0" y2="1"><stop stop-color="#f4774e"/><stop offset="1" stop-color="#a72d1d"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
 </defs>
-<circle cx="300" cy="300" r="286" fill="#120905" opacity=".24" filter="url(#shadow)"/>
-<circle cx="300" cy="300" r="282" fill="url(#gold)"/><circle cx="300" cy="300" r="269" fill="url(#brown)" stroke="#4b2517" stroke-width="5"/><circle cx="300" cy="300" r="250" fill="none" stroke="#f6d77e" stroke-width="3" opacity=".85"/>
-<path d="M83 206 Q300 82 517 206 L517 380 Q300 478 83 380Z" fill="url(#cream)" stroke="url(#gold)" stroke-width="5"/>
-<text x="300" y="145" text-anchor="middle" fill="#3a1c12" font-family="Georgia,serif" font-size="42" font-weight="bold" letter-spacing="5">RESTAURANTE</text>
-<text x="300" y="230" text-anchor="middle" fill="#fff8e9" stroke="#482416" stroke-width="1" paint-order="stroke" font-family="Georgia,serif" font-size="72" font-weight="bold" letter-spacing="2">COMIDA</text>
-<g transform="translate(300 316)">
-<ellipse cx="0" cy="74" rx="126" ry="19" fill="#6b3b1b" opacity=".2"/>
-<path d="M-112 15 Q-150 -2 -147 34 Q-141 65 -105 51 M112 15 Q150 -2 147 34 Q141 65 105 51" fill="none" stroke="#a72e20" stroke-width="17" stroke-linecap="round"/>
-<path d="M-91 5 Q-84 -50 0 -54 Q84 -50 91 5 L76 57 Q0 83 -76 57Z" fill="url(#pot)" stroke="#6f241a" stroke-width="9"/>
-<ellipse cx="0" cy="5" rx="88" ry="37" fill="#6d291d" stroke="#e46b43" stroke-width="8"/><ellipse cx="0" cy="0" rx="70" ry="25" fill="#f2c65e" stroke="#3a1b13" stroke-width="7"/>
-<g fill="#873b1f"><ellipse cx="-31" cy="-4" rx="13" ry="8"/><ellipse cx="4" cy="-12" rx="13" ry="8"/><ellipse cx="34" cy="2" rx="13" ry="8"/><ellipse cx="-3" cy="12" rx="11" ry="7"/></g>
-<path d="M33 -25 Q64 -60 97 -76" fill="none" stroke="#f7eee0" stroke-width="10" stroke-linecap="round"/><path d="M87 -84 Q109 -96 116 -83 Q119 -70 99 -65" fill="#d9e5e8" stroke="#5b3528" stroke-width="4"/>
-<path d="M-85 70 Q0 94 85 70 L70 91 L-70 91Z" fill="url(#gold)" stroke="#6f451b" stroke-width="4"/>
-<path d="M-37 -70 Q-55 -91 -35 -108 M0 -74 Q-13 -102 4 -119 M38 -70 Q58 -94 43 -111" fill="none" stroke="#fff3d1" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+<circle cx="300" cy="300" r="286" fill="#000" opacity=".3" filter="url(#soft)"/>
+<circle cx="300" cy="300" r="282" fill="url(#gold)"/>
+<circle cx="300" cy="300" r="268" fill="url(#brown)" stroke="#4b2919" stroke-width="5"/>
+<circle cx="300" cy="300" r="249" fill="none" stroke="#f5d98e" stroke-width="3"/>
+<path d="M91 185 Q300 95 509 185 L509 399 Q300 485 91 399Z" fill="#f7edda" stroke="url(#gold)" stroke-width="7"/>
+<text x="300" y="151" text-anchor="middle" fill="#482819" font-family="Georgia,serif" font-size="39" font-weight="bold" letter-spacing="3">RESTAURANTE</text>
+<text x="300" y="244" text-anchor="middle" fill="#482819" font-family="Georgia,serif" font-size="78" font-weight="bold" letter-spacing="1">COMIDA</text>
+<g transform="translate(300 326)">
+ <ellipse cx="0" cy="59" rx="112" ry="13" fill="#6a3b22" opacity=".18"/>
+ <path d="M-83 -5 Q-126 -28 -128 10 Q-128 36 -91 29 M83 -5 Q126 -28 128 10 Q128 36 91 29" fill="none" stroke="#a83221" stroke-width="15" stroke-linecap="round"/>
+ <path d="M-86 -5 Q-82 -48 0 -52 Q82 -48 86 -5 L70 47 Q0 68 -70 47Z" fill="url(#pot)" stroke="#702719" stroke-width="8"/>
+ <ellipse cx="0" cy="-6" rx="82" ry="32" fill="#6d2d20" stroke="#e16a42" stroke-width="7"/>
+ <ellipse cx="0" cy="-11" rx="65" ry="21" fill="#f5cd65" stroke="#482719" stroke-width="5"/>
+ <g fill="#8c4523"><ellipse cx="-29" cy="-13" rx="12" ry="7"/><ellipse cx="3" cy="-20" rx="12" ry="7"/><ellipse cx="31" cy="-8" rx="12" ry="7"/><ellipse cx="-2" cy="-1" rx="10" ry="6"/></g>
+ <path d="M28 -31 Q58 -63 87 -75" fill="none" stroke="#fff8e9" stroke-width="9" stroke-linecap="round"/>
+ <path d="M79 -81 Q102 -96 110 -83 Q111 -68 91 -63" fill="#dce5e8" stroke="#5a392b" stroke-width="3"/>
+ <path d="M-30 -58 Q-46 -79 -29 -95 M4 -60 Q-7 -82 7 -101 M36 -57 Q54 -78 41 -94" fill="none" stroke="#fff8e9" stroke-width="6" stroke-linecap="round" opacity=".9"/>
 </g>
-<text x="300" y="438" text-anchor="middle" fill="#fff8e9" font-family="Georgia,serif" font-size="75" font-weight="bold" letter-spacing="2">CASEIRA</text>
-<path d="M70 458 Q300 421 530 458 L498 520 Q300 558 102 520Z" fill="url(#brown)" stroke="url(#gold)" stroke-width="8"/>
-<text x="300" y="496" text-anchor="middle" fill="#f4ca59" font-family="Georgia,serif" font-size="29" font-style="italic" font-weight="bold">O Prazer de Comer Bem!</text>
-<g fill="none" stroke="#f1c65e" stroke-width="7" stroke-linecap="round"><path d="M193 552 v32 M180 552 v20 M206 552 v20 M180 572 q13 13 26 0 M407 552 v32"/><circle cx="300" cy="568" r="27" stroke-width="6"/><circle cx="300" cy="568" r="18" stroke-width="3"/></g>
+<text x="300" y="443" text-anchor="middle" fill="#482819" font-family="Georgia,serif" font-size="77" font-weight="bold" letter-spacing="1">CASEIRA</text>
+<path d="M75 458 Q300 425 525 458 L496 523 Q300 552 104 523Z" fill="#32190f" stroke="url(#gold)" stroke-width="7"/>
+<text x="300" y="500" text-anchor="middle" fill="#f5d16d" font-family="Georgia,serif" font-size="28" font-style="italic" font-weight="bold">O Prazer de Comer Bem!</text>
+<g stroke="#eac36d" stroke-width="5" fill="none" stroke-linecap="round">
+ <path d="M194 548 v28 M184 548 v17 M204 548 v17 M184 565 q10 11 20 0"/>
+ <circle cx="300" cy="563" r="22"/><circle cx="300" cy="563" r="14"/>
+ <path d="M406 548 v28"/>
+</g>
 </svg>
