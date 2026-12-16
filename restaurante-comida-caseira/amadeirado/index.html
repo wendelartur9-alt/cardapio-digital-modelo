@@ -63,28 +63,63 @@
     }
     .hero { animation: hero-enter .9s ease both; }
     .brand-logo-wrap {
-      width: clamp(150px, 22vw, 190px);
+      position: relative;
+      isolation: isolate;
+      width: clamp(170px, 25vw, 220px);
       aspect-ratio: 1;
       margin: 0 auto 22px;
       overflow: hidden;
       border: 2px solid var(--gold);
       border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 8px 28px rgba(0,0,0,.38), 0 0 0 6px rgba(214,164,94,.12);
+      background: radial-gradient(circle, #5b3520 0%, #21120c 72%);
+      box-shadow: 0 8px 28px rgba(0,0,0,.42), 0 0 0 6px rgba(214,164,94,.13);
+      animation: logo-aura 4.5s ease-in-out infinite;
     }
     .brand-logo {
+      position: relative;
+      z-index: 0;
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 52%;
-      transform: scale(1.18);
+      object-fit: contain;
+      object-position: center;
+      padding: 5px;
+      transform: scale(1.02);
     }
+    .brand-logo-wrap::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: -45% -70%;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 42%, rgba(255,239,190,.06) 47%, rgba(255,248,220,.5) 50%, rgba(255,239,190,.08) 53%, transparent 58%);
+      transform: translateX(-70%) rotate(12deg);
+      animation: logo-shine 6.5s ease-in-out infinite;
+    }
+    .logo-steam {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 30%;
+      width: 7px;
+      height: 22px;
+      border-radius: 50%;
+      border-left: 2px solid rgba(255,245,220,.8);
+      filter: blur(1px);
+      opacity: 0;
+      pointer-events: none;
+      animation: steam-rise 3.2s ease-out infinite;
+    }
+    .logo-steam:nth-of-type(2) { margin-left: -12px; animation-delay: .9s; transform: scale(.8); }
+    .logo-steam:nth-of-type(3) { margin-left: 8px; animation-delay: 1.8s; transform: scale(.65); }
     .hero-rule { animation: rule-glow 3.2s ease-in-out infinite; }
     @keyframes hero-enter {
       from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes logo-aura { 0%,100% { box-shadow: 0 8px 28px rgba(0,0,0,.42), 0 0 0 6px rgba(214,164,94,.13), 0 0 16px rgba(240,201,135,.12); } 50% { box-shadow: 0 8px 28px rgba(0,0,0,.42), 0 0 0 8px rgba(214,164,94,.18), 0 0 30px rgba(240,201,135,.42); } }
+    @keyframes logo-shine { 0%,35% { transform: translateX(-70%) rotate(12deg); } 70%,100% { transform: translateX(70%) rotate(12deg); } }
+    @keyframes steam-rise { 0% { opacity: 0; transform: translateY(4px) scale(.7); } 18% { opacity: .75; } 100% { opacity: 0; transform: translateY(-34px) scale(1.35); } }
     @keyframes rule-glow {
       0%, 100% { opacity: .65; box-shadow: 0 0 0 rgba(240,201,135,0); }
       50% { opacity: 1; box-shadow: 0 0 16px rgba(240,201,135,.3); }
@@ -390,14 +425,15 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+      .logo-steam { display: none; }
     }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="brand-logo-wrap">
-      <img class="brand-logo" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MHctjvarTlP9jTaESIFQHExUX5/62f2da41-d0c1-4cdc-b2f2-aadabf0d33b0.jpg" alt="Logo oficial do Restaurante Comida Caseira" width="420" height="420" fetchpriority="high" decoding="async">
+      <span class="logo-steam" aria-hidden="true"></span><span class="logo-steam" aria-hidden="true"></span><span class="logo-steam" aria-hidden="true"></span><img class="brand-logo" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MHctjvarTlP9jTaESIFQHExUX5/62f2da41-d0c1-4cdc-b2f2-aadabf0d33b0.jpg" alt="Logo oficial do Restaurante Comida Caseira" width="420" height="420" fetchpriority="high" decoding="async">
     </div>
     <div class="eyebrow">Comida feita com carinho</div>
     <h1>Restaurante<br>Comida Caseira</h1>
